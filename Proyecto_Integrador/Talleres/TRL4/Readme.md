@@ -152,7 +152,7 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 A continuación, se presenta el video de validación del sistema. En él se observa el cableado general, el funcionamiento de las aspas, la pantalla LED de control y el ciclo de bombeo, agitación y desagüe:
 
 <p align="center">
-<video src="https://github.com/user-attachments/assets/5c2b3ade-f49e-4e0e-bd36-7f9d2e6c85c1" controls="controls" width="600" height="400" poster="images/trl4_prototipo_general.jpg">
+<video src="https://github.com/user-attachments/assets/be12ac7b-56ef-4bf5-849c-1b94abb9b0a8" controls="controls" width="600" height="400" poster="images/trl4_prototipo_general.jpg">
   Tu navegador no soporta la etiqueta de video. Puedes descargar el video <a href="https://github.com/user-attachments/assets/TU_ID_DE_VIDEO_AQUI.mp4">aquí</a>.
 </video>
 </p>
