@@ -152,13 +152,19 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 A continuación, se presenta el video de validación del sistema. En él se observa el cableado general, el funcionamiento de las aspas, la pantalla LED de control y el ciclo de bombeo, agitación y desagüe:
 
 <p align="center">
-<video src="https://github.com/user-attachments/assets/be12ac7b-56ef-4bf5-849c-1b94abb9b0a8" controls="controls" width="600" height="400" poster="images/trl4_prototipo_general.jpg">
-  Tu navegador no soporta la etiqueta de video. Puedes descargar el video <a href="https://github.com/user-attachments/assets/973938b3-ccdc-4712-9c34-637fb9d096c8">aquí</a>.
+<video src="
+
+https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172
+
+" controls="controls" width="600" height="400" poster="images/trl4_prototipo_general.jpg">
+  Tu navegador no soporta la etiqueta de video. Puedes descargar el video <a href="
+
+https://github.com/user-attachments/assets/07687959-ecc0-4aa3-9d81-8fe6a0b97f2a
+
+">aquí</a>.
 </video>
 </p>
 <p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
-
-> **Nota para el equipo:** Para insertar el video de menos de 10 MB, vayan al modo de edición de este README en GitHub, arrastren y suelten el archivo `.mp4` en el cuadro de texto. GitHub generará automáticamente un enlace como `https://github.com/user-attachments/assets/...`. Copien esa URL y reemplácenla en el código de arriba donde dice `TU_ID_DE_VIDEO_AQUI.mp4`.
 
 ## 4.2 Estado de las pruebas químicas y dosificación
 
