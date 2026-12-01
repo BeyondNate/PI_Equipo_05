@@ -207,5 +207,3 @@ El sistema está completamente armado y listo para ejecutar el protocolo químic
 ---
 
 <p align="center"><em>Clarificación de agua con quitosano · TRL 4 · Equipo 05 · Proyecto Integrador 2026-II</em></p>
-
-
