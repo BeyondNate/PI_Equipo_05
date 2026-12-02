@@ -133,7 +133,9 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 
 ###  Demostración del Prototipo en Funcionamiento
 
+<div align="center">
 https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172
+</div>
 
 <p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
 
