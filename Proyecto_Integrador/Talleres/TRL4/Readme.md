@@ -101,18 +101,22 @@ El sistema utiliza un modelo cliente-servidor para la gestión de datos:
 
 # 3. Metodología del ensayo de ciclo completo
 
-## 3.1 Preparación del entorno simulado
+## 3.1 Preparación del entorno simulado y proceso de agitación
 
-Dado que el río Lurín se encuentra en temporada baja, se optó por un **ambiente simulado** para garantizar la repetibilidad de las pruebas. Se preparó agua sintética turbia mezclando agua potable con tierra de jardín. La mezcla madre de quitosano se preparará bajo la proporción de **1 gramo de quitosano por cada 100 ml de ácido acético al 1 %**.
+Dado que el río Lurín se encuentra en temporada baja, se optó por un **ambiente simulado** para garantizar la repetibilidad de las pruebas. Se preparó agua sintética turbia mezclando agua potable con tierra de jardín, buscando alcanzar una turbidez de referencia de 150 NTU. 
+
+Por otro lado, la mezcla madre de quitosano se preparará bajo la proporción de **1 gramo de quitosano por cada 100 ml de ácido acético al 1 %**.
+
+Una vez preparada el agua sintética, esta ingresa al reactor. Para garantizar la homogeneización de la muestra y simular las condiciones de mezcla del tratamiento, el sistema utiliza un motor NEMA acoplado a un eje con aspas. En la siguiente animación se puede observar el funcionamiento del agitador en el agua turbia durante las fases programadas:
 
 <p align="center">
-<img src="images/trl4_agua_sintetica_preparacion.jpg" height="360" alt="Preparación de agua sintética" />
+  <img src="images/Agitación_chitosan.gif" height="360" alt="Animación del motor NEMA y aspas en agitación con agua turbia" />
 </p>
-<p align="center"><em>Figura 4. Preparación del agua sintética (ambiente simulado) con tierra para generar turbidez controlada.</em></p>
+<p align="center"><em>Figura 4. Animación del funcionamiento del motor NEMA y las aspas durante la fase de agitación programada (120 RPM y 30 RPM) sobre el agua sintética.</em></p>
 
 ## 3.2 Protocolo de prueba
 
-Se ejecutó el ciclo automatizado completo programado en el ESP32. Los parámetros de operación se resumen en la Tabla 2.
+Se ejecutó el ciclo automatizado completo programado en el ESP32. El sistema pasa por las etapas de llenado, agitación inicial, dosificación, mezcla rápida, mezcla lenta, sedimentación y desagüe. Los parámetros de operación se resumen en la Tabla 2.
 
 <p align="center"><em>Tabla 2. Parámetros del ciclo de clarificación.</em></p>
 <div align="center">
@@ -129,10 +133,7 @@ Se ejecutó el ciclo automatizado completo programado en el ESP32. Los parámetr
 
 </div>
 
-<p align="center">
-<img src="images/Agitacion_chitosan.gif" height="360" alt="Proceso de agitación" />
-</p>
-<p align="center"><em>Figura 5. Prototipo en funcionamiento durante la fase de agitación (mezcla rápida/lenta).</em></p>
+> **Nota sobre las evidencias visuales:** El ciclo de llenado, agitación y desagüe del agua (incluyendo el cableado y la pantalla de control) puede visualizarse en el **Video 1** adjunto en la sección 4.1.
 
 ---
 
@@ -149,22 +150,18 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 
 ### 🎥 Demostración del Prototipo en Funcionamiento
 
-A continuación, se presenta el video de validación del sistema. En él se observa el cableado general, el funcionamiento de las aspas, la pantalla LED de control y el ciclo de bombeo, agitación y desagüe:
+Haz clic en la siguiente imagen para ver el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
 
 <p align="center">
-<video src="
+  <a href="
 
-https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172
+https://github.com/user-attachments/assets/77b4cc65-2af5-4a43-a68f-13b3c9e07d52
 
-" controls="controls" width="600" height="400" poster="images/trl4_prototipo_general.jpg">
-  Tu navegador no soporta la etiqueta de video. Puedes descargar el video <a href="
-
-https://github.com/user-attachments/assets/07687959-ecc0-4aa3-9d81-8fe6a0b97f2a
-
-">aquí</a>.
-</video>
+" target="_blank">
+    <img src="images/trl4_prototipo_general.jpg" alt="Video de demostración del sistema Chitosan" width="600" />
+  </a>
 </p>
-<p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
+<p align="center"><em>Video 1. Haz clic en la imagen para reproducir la demostración del sistema automatizado.</em></p>
 
 ## 4.2 Estado de las pruebas químicas y dosificación
 
@@ -175,7 +172,7 @@ El sistema está completamente armado y listo para ejecutar el protocolo químic
 <p align="center">
 <img src="images/trl4_sedimentacion_final.jpg" height="360" alt="Sedimentación final" />
 </p>
-<p align="center"><em>Figura 6. Reactor después del reposo mostrando la separación del agua (prueba pendiente con quitosano).</em></p>
+<p align="center"><em>Figura 5. Reactor después del reposo mostrando la separación del agua (prueba pendiente con quitosano).</em></p>
 
 ## 4.3 Limitaciones identificadas
 
