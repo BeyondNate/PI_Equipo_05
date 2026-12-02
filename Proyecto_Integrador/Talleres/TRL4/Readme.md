@@ -152,8 +152,9 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 
 A continuación, se presenta el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
 
-https://www.youtube.com/watch?v=S7n4TnxvYik
-
+<p align="center">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/S7n4TnxvYik" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</p>
 <p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
 
 ## 4.3 Limitaciones identificadas
