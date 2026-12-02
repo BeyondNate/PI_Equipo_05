@@ -134,10 +134,10 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 ###  Demostración del Prototipo en Funcionamiento
 
 <div align="center">
-https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172
+  <video src="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172" controls width="80%"></video>
+  <br>
+  <em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em>
 </div>
-
-<p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
 
 ## 4.2 Estado de las pruebas químicas y dosificación
 
