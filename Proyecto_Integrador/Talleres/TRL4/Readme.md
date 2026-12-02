@@ -150,24 +150,11 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 
 ### Demostración del Prototipo en Funcionamiento
 
-Haz clic en la siguiente imagen para reproducir el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
+A continuación, se presenta el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
 
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172" target="_blank">
-    <img src="images/trl4_prototipo_general.jpg" alt="Haz clic para ver el video del sistema Chitosan" width="600" />
-  </a>
-</p>
-<p align="center"><em>Video 1. Haz clic en la imagen para abrir el video de la demostración del sistema automatizado.</em></p>
-## 4.2 Estado de las pruebas químicas y dosificación
+https://www.youtube.com/watch?v=S7n4TnxvYik
 
-Es importante destacar que, en esta fase de validación tecnológica (TRL 4), el enfoque principal ha sido la **operatividad del sistema automatizado**. Las pruebas de clarificación con quitosano (que implican medir la reducción de turbidez y la variación del pH) se encuentran en fase de preparación. 
-
-El sistema está completamente armado y listo para ejecutar el protocolo químico. Sin embargo, la dosificación exacta y los tiempos de agitación óptimos **aún deben ser validados experimentalmente** para encontrar el punto de equilibrio donde el quitosano actúe con mayor eficiencia sin alterar drásticamente el pH.
-
-<p align="center">
-<img src="images/trl4_sedimentacion_final.jpg" height="360" alt="Sedimentación final" />
-</p>
-<p align="center"><em>Figura 5. Reactor después del reposo mostrando la separación del agua (prueba pendiente con quitosano).</em></p>
+<p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
 
 ## 4.3 Limitaciones identificadas
 
