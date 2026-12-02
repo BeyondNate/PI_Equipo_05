@@ -148,17 +148,16 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 4. La pantalla LED/OLED muestra en tiempo real la etapa del proceso en la que se encuentra el sistema.
 5. El ESP32 envía correctamente los paquetes de datos vía HTTP al servidor FastAPI, y estos se visualizan en el Dashboard web.
 
-### 🎥 Demostración del Prototipo en Funcionamiento
+### Demostración del Prototipo en Funcionamiento
 
-A continuación, se presenta el video de validación del sistema. En él se observa el cableado general, el funcionamiento de las aspas, la pantalla LED de control y el ciclo de bombeo, agitación y desagüe:
+Haz clic en la siguiente imagen para reproducir el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172" controls="controls" width="600" style="max-width: 100%;">
-    Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172">haciendo clic aquí</a>.
-  </video>
+  <a href="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172" target="_blank">
+    <img src="images/trl4_prototipo_general.jpg" alt="Haz clic para ver el video del sistema Chitosan" width="600" />
+  </a>
 </p>
-<p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
-
+<p align="center"><em>Video 1. Haz clic en la imagen para abrir el video de la demostración del sistema automatizado.</em></p>
 ## 4.2 Estado de las pruebas químicas y dosificación
 
 Es importante destacar que, en esta fase de validación tecnológica (TRL 4), el enfoque principal ha sido la **operatividad del sistema automatizado**. Las pruebas de clarificación con quitosano (que implican medir la reducción de turbidez y la variación del pH) se encuentran en fase de preparación. 
