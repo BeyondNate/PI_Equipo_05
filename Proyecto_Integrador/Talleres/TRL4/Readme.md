@@ -131,11 +131,10 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 4. La pantalla LED/OLED muestra en tiempo real la etapa del proceso en la que se encuentra el sistema.
 5. El ESP32 envía correctamente los paquetes de datos vía HTTP al servidor FastAPI, y estos se visualizan en el Dashboard web.
 
-### 🎥 Demostración del Prototipo en Funcionamiento
+###  Demostración del Prototipo en Funcionamiento
 
-<p align="center">
-  https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172.mp4
-</p>
+https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172
+
 <p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
 
 ## 4.2 Estado de las pruebas químicas y dosificación
