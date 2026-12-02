@@ -130,7 +130,7 @@ Se ejecutó el ciclo automatizado completo programado en el ESP32. Los parámetr
 </div>
 
 <p align="center">
-<img src="images/trl4_proceso_agitacion.jpg" height="360" alt="Proceso de agitación" />
+<img src="images/Agitacion_chitosan.gif" height="360" alt="Proceso de agitación" />
 </p>
 <p align="center"><em>Figura 5. Prototipo en funcionamiento durante la fase de agitación (mezcla rápida/lenta).</em></p>
 
