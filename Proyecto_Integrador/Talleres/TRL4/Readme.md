@@ -151,8 +151,7 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 ### 🎥 Demostración del Prototipo en Funcionamiento
 
 <p align="center">
-  <video src="
-    https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad.mp4" controls="controls" width="600" style="max-width: 100%;">
+  <video src="https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad.mp4" controls="controls" width="600" style="max-width: 100%;">
     Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad">haciendo clic aquí</a>.
   </video>
 </p>
