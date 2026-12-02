@@ -110,7 +110,7 @@ Por otro lado, la mezcla madre de quitosano se preparará bajo la proporción de
 Una vez preparada el agua sintética, esta ingresa al reactor. Para garantizar la homogeneización de la muestra y simular las condiciones de mezcla del tratamiento, el sistema utiliza un motor NEMA acoplado a un eje con aspas. En la siguiente animación se puede observar el funcionamiento del agitador en el agua turbia durante las fases programadas:
 
 <p align="center">
-  <img src="images/Agitación_chitosan.gif" height="360" alt="Animación del motor NEMA y aspas en agitación con agua turbia" />
+  <img src="images/Agitacion_chitosan.gif" height="360" alt="Animación del motor NEMA y aspas en agitación con agua turbia" />
 </p>
 <p align="center"><em>Figura 4. Animación del funcionamiento del motor NEMA y las aspas durante la fase de agitación programada (120 RPM y 30 RPM) sobre el agua sintética.</em></p>
 
@@ -153,11 +153,7 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 Haz clic en la siguiente imagen para ver el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
 
 <p align="center">
-  <a href="
-
-https://github.com/user-attachments/assets/77b4cc65-2af5-4a43-a68f-13b3c9e07d52
-
-" target="_blank">
+  <a href="https://github.com/user-attachments/assets/77b4cc65-2af5-4a43-a68f-13b3c9e07d52" target="_blank">
     <img src="images/trl4_prototipo_general.jpg" alt="Video de demostración del sistema Chitosan" width="600" />
   </a>
 </p>
