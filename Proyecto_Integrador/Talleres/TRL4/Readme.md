@@ -73,16 +73,6 @@ El prototipo de laboratorio integra los siguientes componentes:
 
 </div>
 
-<p align="center">
-<img src="images/trl4_prototipo_general.jpg" height="360" alt="Prototipo general del sistema Chitosan" />
-</p>
-<p align="center"><em>Figura 1. Vista general del prototipo integrado en el laboratorio (reactor, motor NEMA, bombas, cableado y electrónica).</em></p>
-
-<p align="center">
-<img src="images/trl4_motor_nema_aspas.jpg" height="360" alt="Motor NEMA y aspas" />
-</p>
-<p align="center"><em>Figura 2. Motor NEMA acoplado al eje con aspas para el control de las revoluciones por minuto (RPM).</em></p>
-
 ## 2.2 Software y Telemetría IoT
 
 El sistema utiliza un modelo cliente-servidor para la gestión de datos:
@@ -91,11 +81,6 @@ El sistema utiliza un modelo cliente-servidor para la gestión de datos:
 - **Backend:** Desarrollado en **FastAPI** (Python), recibe, procesa y valida los datos.
 - **Base de Datos:** **PostgreSQL**, donde se almacena el historial de cada ciclo (turbidez inicial/final, pH inicial/final, fecha y hora).
 - **Frontend (Dashboard):** Página web propia que consulta la API y muestra los resultados al usuario en tiempo real.
-
-<p align="center">
-<img src="images/trl4_dashboard_web.jpg" height="360" alt="Dashboard web de monitoreo" />
-</p>
-<p align="center"><em>Figura 3. Interfaz del dashboard web mostrando el paquete de datos (antes y después) del proceso de clarificación.</em></p>
 
 ---
 
@@ -112,7 +97,7 @@ Una vez preparada el agua sintética, esta ingresa al reactor. Para garantizar l
 <p align="center">
   <img width="848" height="480" alt="Agitacion_chitosan" src="https://github.com/user-attachments/assets/6297049c-2fea-4331-830b-ee899be61a06" />
 </p>
-<p align="center"><em>Figura 4. Animación del funcionamiento del motor NEMA y las aspas durante la fase de agitación programada (120 RPM y 30 RPM) sobre el agua sintética.</em></p>
+<p align="center"><em>Figura 1. Animación del funcionamiento del motor NEMA y las aspas durante la fase de agitación programada (120 RPM y 30 RPM) sobre el agua sintética.</em></p>
 
 ## 3.2 Protocolo de prueba
 
@@ -133,8 +118,6 @@ Se ejecutó el ciclo automatizado completo programado en el ESP32. El sistema pa
 
 </div>
 
-> **Nota sobre las evidencias visuales:** El ciclo de llenado, agitación y desagüe del agua (incluyendo el cableado y la pantalla de control) puede visualizarse en el **Video 1** adjunto en la sección 4.1.
-
 ---
 
 # 4. Resultados y discusión
@@ -151,11 +134,17 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 ### 🎥 Demostración del Prototipo en Funcionamiento
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad.mp4" controls="controls" width="600" style="max-width: 100%;">
-    Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad">haciendo clic aquí</a>.
+  <video src="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172" controls width="600" style="max-width: 100%;">
+    Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172">haciendo clic aquí</a>.
   </video>
 </p>
 <p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
+
+## 4.2 Estado de las pruebas químicas y dosificación
+
+Es importante destacar que, en esta fase de validación tecnológica (TRL 4), el enfoque principal ha sido la **operatividad del sistema automatizado**. Las pruebas de clarificación con quitosano (que implican medir la reducción de turbidez y la variación del pH) se encuentran en fase de preparación. 
+
+El sistema está completamente armado y listo para ejecutar el protocolo químico. Sin embargo, la dosificación exacta y los tiempos de agitación óptimos **aún deben ser validados experimentalmente** para encontrar el punto de equilibrio donde el quitosano actúe con mayor eficiencia sin alterar drásticamente el pH.
 
 ## 4.3 Limitaciones identificadas
 
