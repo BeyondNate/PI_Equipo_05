@@ -110,7 +110,7 @@ Por otro lado, la mezcla madre de quitosano se preparará bajo la proporción de
 Una vez preparada el agua sintética, esta ingresa al reactor. Para garantizar la homogeneización de la muestra y simular las condiciones de mezcla del tratamiento, el sistema utiliza un motor NEMA acoplado a un eje con aspas. En la siguiente animación se puede observar el funcionamiento del agitador en el agua turbia durante las fases programadas:
 
 <p align="center">
-  <img src="images/Agitacion_chitosan.gif" height="360" alt="Animación del motor NEMA y aspas en agitación con agua turbia" />
+  <img width="848" height="480" alt="Agitacion_chitosan" src="https://github.com/user-attachments/assets/6297049c-2fea-4331-830b-ee899be61a06" />
 </p>
 <p align="center"><em>Figura 4. Animación del funcionamiento del motor NEMA y las aspas durante la fase de agitación programada (120 RPM y 30 RPM) sobre el agua sintética.</em></p>
 
@@ -150,14 +150,14 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 
 ### 🎥 Demostración del Prototipo en Funcionamiento
 
-Haz clic en la siguiente imagen para ver el video de validación del sistema (cableado, aspas, pantalla de control y ciclo de agua):
+A continuación, se presenta el video de validación del sistema. En él se observa el cableado general, el funcionamiento de las aspas, la pantalla LED de control y el ciclo de bombeo, agitación y desagüe:
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/77b4cc65-2af5-4a43-a68f-13b3c9e07d52" target="_blank">
-    <img src="images/trl4_prototipo_general.jpg" alt="Video de demostración del sistema Chitosan" width="600" />
-  </a>
+  <video src="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172" controls="controls" width="600" style="max-width: 100%;">
+    Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="https://github.com/user-attachments/assets/f3231706-c38a-457d-a377-302ddf049172">haciendo clic aquí</a>.
+  </video>
 </p>
-<p align="center"><em>Video 1. Haz clic en la imagen para reproducir la demostración del sistema automatizado.</em></p>
+<p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
 
 ## 4.2 Estado de las pruebas químicas y dosificación
 
