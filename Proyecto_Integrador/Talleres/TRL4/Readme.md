@@ -152,11 +152,8 @@ Se logró la integración exitosa de todos los subsistemas del prototipo. A trav
 
 <p align="center">
   <video src="
-
-https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad
-
-.mp4" controls="controls" width="600" style="max-width: 100%;">
-    Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="AQUÍ_PEGAS_EL_NUEVO_ENLACE_DE_USER-ATTACHMENTS.mp4">haciendo clic aquí</a>.
+    https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad.mp4" controls="controls" width="600" style="max-width: 100%;">
+    Tu navegador no soporta la etiqueta de video. Puedes verlo <a href="https://github.com/user-attachments/assets/25631a83-3f06-4e18-8df2-0c203d7e71ad">haciendo clic aquí</a>.
   </video>
 </p>
 <p align="center"><em>Video 1. Demostración del sistema automatizado: cableado, aspas, pantalla de control y ciclo de agua.</em></p>
