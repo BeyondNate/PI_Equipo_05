@@ -3085,4 +3085,3 @@ void loop() {
 
 5. Kamoer Fluid Tech, *Peristaltic Pump NKP-DC-S10B Technical Datasheet*.
 
-6. Equipo 5 – ChitoSan, *Esquemático_ChitoSan v1.2*, firmware `chitosanfinalcodigo.txt` y registros de base de datos PostgreSQL (`10 dic 2026`).
