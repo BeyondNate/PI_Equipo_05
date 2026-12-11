@@ -3082,6 +3082,10 @@ void loop() {
 
 ---
 
+VIDEO DE PRESENTACION** --> https://drive.google.com/file/d/1tKaewkExAjY_6aKj-wtOIWoAe6x_RQqL/view?usp=sharing
+
+---
+
 ## Referencias
 
 1. G. Espinoza Yauri, *TRL 5, 6 y 7: Desarrollo tecnológico*, Oficina de Transferencia Tecnológica y Vinculación Empresarial, DUIE, Universidad Peruana Cayetano Heredia, material del curso, 2026.
