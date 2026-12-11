@@ -43,6 +43,17 @@
 * [⚙️ Concepto del Sistema](#️-concepto-del-sistema)
 * [🎯 Objetivos de Desarrollo Sostenible](#-objetivos-de-desarrollo-sostenible)
 * [🧪 Hacia el Prototipo](#-hacia-el-prototipo)
+* [⚙️ Arquitectura tecnológica implementada](#-arquitectura-tecnologica-implementada)
+* [🧪 Metodología aplicada](#-metodologia-aplicada)
+* [🔌 Hardware y conexiones](#-hardware-y-conexiones)
+* [🔄 Funcionamiento implementado](#-funcionamiento-implementado)
+* [💻 Desarrollo de software](#-desarrollo-de-software)
+* [📊 Dashboard de monitoreo y control](#-dashboard-de-monitoreo-y-control)
+* [🗄️ Base de datos](#-base-de-datos)
+* [📈 Resultados y pruebas realizadas](#-resultados-y-pruebas-realizadas)
+* [🖼️ Evidencias visuales](#-evidencias-visuales)
+* [🚧 Estado actual y trabajo pendiente](#-estado-actual-y-trabajo-pendiente)
+* [▶️ Instalación y ejecución local](#️-instalacion-y-ejecucion-local)
 * [🚀 Hacia dónde queremos llegar](#-hacia-dónde-queremos-llegar)
 * [🎯 Nuestra Visión](#-nuestra-visión)
 
@@ -745,9 +756,9 @@ Relacionado con el enfoque ambiental general del proyecto.
 
 # 🧪 Hacia el Prototipo
 
-## Del concepto a una demostración funcional
+## Del concepto a una plataforma de monitoreo y control
 
-La propuesta busca evolucionar progresivamente desde la investigación hasta un **prototipo funcional y validable**.
+El proyecto avanzó desde el diseño conceptual hacia la implementación de un prototipo tecnológico. Actualmente se dispone de firmware para ESP32, comunicación HTTP con una API FastAPI, almacenamiento en PostgreSQL y un dashboard web desarrollado con React. La integración y validación física del tratamiento continúan en desarrollo.
 
 ```mermaid
 flowchart TB
@@ -776,9 +787,599 @@ flowchart TB
 
 ---
 
-# 🚀 Hacia dónde queremos llegar
 
-Buscamos desarrollar progresivamente una propuesta que conecte diferentes áreas:
+---
+
+# ⚙️ Arquitectura tecnológica implementada
+
+CHITOSAN integra un controlador físico, una API, una base de datos y una interfaz web. La arquitectura separa la adquisición de datos, la lógica de control, el almacenamiento y la visualización.
+
+## Tecnologías y responsabilidades
+
+| Capa | Tecnología | Responsabilidad |
+|---|---|---|
+| Controlador | ESP32 | Lectura de sensores, control de bombas y motor NEMA, ejecución de etapas y visualización local mediante LCD. |
+| Comunicación | Wi-Fi + HTTP/JSON | Intercambio de mediciones, estados y órdenes entre ESP32 y FastAPI. |
+| Backend | Python + FastAPI | Recepción de mediciones, cálculo preliminar de dosificación, gestión de órdenes y consulta de datos. |
+| Base de datos | PostgreSQL | Almacenamiento persistente de mediciones y eventos del proceso. |
+| Frontend | React + Vite | Dashboard para monitoreo, consulta histórica y control del proceso. |
+| Librerías de interfaz | Axios, Recharts y Lucide | Solicitudes HTTP, gráficas e iconografía. |
+| Firmware | Arduino framework, ArduinoJson, AccelStepper y FreeRTOS | Comunicación, procesamiento JSON, control del motor paso a paso y ejecución concurrente de tareas. |
+
+## Diagrama general de arquitectura
+
+```mermaid
+flowchart LR
+    S["Sensores<br/>pH · Turbidez · Nivel"] --> E["ESP32<br/>Firmware de control"]
+    E --> A["Actuadores<br/>Bomba 18 · Peristáltica<br/>NEMA · Bomba 19"]
+    E <-->|"Wi-Fi / HTTP / JSON"| B["Backend<br/>FastAPI"]
+    D["Dashboard<br/>React + Vite"] <-->|"API REST / HTTP"| B
+    B <-->|"SQL"| P[("PostgreSQL<br/>mediciones<br/>eventos_proceso")]
+```
+
+El ESP32 consulta periódicamente las órdenes pendientes del backend y reporta su estado. El dashboard envía las acciones a FastAPI; no controla directamente los pines del microcontrolador.
+
+**Consideración de arquitectura:** las mediciones y los eventos se almacenan en PostgreSQL. En la versión actual, la cola de comandos y el estado operativo del control se mantienen en memoria del proceso FastAPI; no son tablas persistentes. Si se reinicia el backend, el estado y la cola de órdenes se reinician.
+
+---
+
+# 🧪 Metodología aplicada
+
+Se aplicó una metodología de desarrollo incremental mediante prototipado e integración modular. El sistema se construyó y probó por componentes, integrándolos progresivamente para reducir errores y facilitar el diagnóstico.
+
+## Fases de desarrollo
+
+1. **Identificación de variables y diagnóstico de sensores.** Se definieron pH, turbidez y nivel de agua como variables de monitoreo. Se realizaron lecturas ADC, medición de voltaje y pruebas de visualización en LCD.
+2. **Diseño del proceso por lotes.** Se definieron las etapas de llenado, medición inicial, dosificación, mezcla rápida, floculación, sedimentación, medición final y transferencia.
+3. **Programación del ESP32.** Se implementaron las entradas de sensores, las salidas para actuadores, el control del NEMA, los estados del proceso y la comunicación HTTP.
+4. **Desarrollo del backend.** Se construyó una API REST con FastAPI para recibir mediciones, registrar eventos, calcular parámetros preliminares de dosificación y gestionar órdenes.
+5. **Persistencia de datos.** Se implementó PostgreSQL con las tablas `mediciones` y `eventos_proceso`.
+6. **Desarrollo del dashboard.** Se creó una interfaz en React para mostrar indicadores, gráficas, historial, filtros, exportación CSV y controles automáticos y manuales.
+7. **Integración y pruebas funcionales.** Se verificó la comunicación entre ESP32, FastAPI, PostgreSQL y React, inicialmente mediante datos de simulación y luego con pruebas de diagnóstico de sensores.
+8. **Validación experimental pendiente.** La relación entre turbidez, dosis de quitosano y eficiencia de clarificación debe validarse mediante ensayos controlados, por ejemplo, pruebas de jarras con réplicas.
+
+## Enfoque de validación
+
+Las pruebas tecnológicas verifican comunicación, adquisición, almacenamiento y control. La validación química debe realizarse por separado, con muestras de agua caracterizadas, dosis conocidas, condiciones de mezcla controladas y mediciones reales antes y después del tratamiento.
+
+---
+
+# 🔌 Hardware y conexiones
+
+## Componentes integrados o considerados
+
+| Componente | Función |
+|---|---|
+| ESP32 | Control central y comunicación Wi-Fi. |
+| Sensor de pH | Medición de pH inicial y final. |
+| Sensor de turbidez | Medición de turbidez inicial y final. |
+| Sensor de nivel XKC-Y25 | Detección de presencia de agua en el recipiente. |
+| Bomba 18 | Llenado del recipiente de tratamiento. |
+| Bomba peristáltica | Dosificación de la solución de quitosano. |
+| Motor paso a paso NEMA | Agitación durante mezcla rápida y floculación. |
+| Bomba 19 | Transferencia del contenido al segundo recipiente. |
+| LCD I2C 16×2 | Visualización local de estados, lecturas, tiempos y RPM. |
+| Driver del NEMA y etapas de potencia | Alimentación y accionamiento de motor y bombas. |
+
+## Asignación de pines del firmware integrado
+
+| Elemento | GPIO ESP32 |
+|---|---:|
+| Bomba 18 / entrada | 18 |
+| Bomba 19 / salida | 19 |
+| Bomba peristáltica | 32 |
+| Sensor de nivel | 33 |
+| Sensor de pH (ADC) | 34 |
+| Sensor de turbidez (ADC) | 35 |
+| NEMA STEP | 25 |
+| NEMA DIR | 26 |
+| NEMA ENABLE | 27 |
+| LCD SDA | 21 |
+| LCD SCL | 22 |
+
+**Configuración adicional documentada:**
+
+- LCD I2C: dirección `0x27`, formato 16×2.
+- Sensor de nivel XKC-Y25: la lógica del firmware considera `HIGH` como agua detectada.
+- ADC del ESP32: resolución de 12 bits y atenuación configurada para las entradas analógicas.
+- El firmware activa las salidas de las bombas mediante nivel `HIGH` y las apaga con `LOW`, según la etapa de potencia utilizada.
+
+**Precaución eléctrica:** aunque la placa del sensor de pH pueda alimentarse con 5 V, la salida analógica conectada al ESP32 debe acondicionarse para no superar el límite admisible de sus entradas (3,3 V). No se debe conectar una señal analógica de 5 V directamente a un GPIO del ESP32. Verificar también las masas comunes, drivers, fuentes externas y aislamiento de las cargas.
+
+---
+
+# 🔄 Funcionamiento implementado
+
+El proceso se ejecuta por lotes y se inicia únicamente cuando el usuario envía la orden desde el dashboard. El firmware incorpora estados, temporizadores, detección de nivel, mediciones, control de actuadores y mecanismos de pausa y detención.
+
+## Secuencia del tratamiento
+
+| N.º | Etapa | Funcionamiento implementado |
+|---:|---|---|
+| 1 | Inicio | El usuario presiona `INICIAR` en el dashboard. El ESP32 recibe la orden y comienza el ciclo. |
+| 2 | Llenado | La Bomba 18 llena el recipiente 1. Se detiene cuando el sensor detecta agua de forma estable. |
+| 3 | Descanso | Espera de 5 segundos después del llenado. |
+| 4 | Medición inicial | Se miden pH y turbidez durante una ventana de 10 segundos. |
+| 5 | Dosificación | Se calcula la cantidad preliminar de solución de quitosano y se activa la bomba peristáltica durante el tiempo calculado. |
+| 6 | Descanso | Espera de 5 segundos después de dosificar. |
+| 7 | Mezcla rápida | El NEMA aumenta progresivamente de 40 a 100 RPM en 6 segundos y mantiene 100 RPM durante 10 segundos. |
+| 8 | Floculación | El NEMA trabaja a 50 RPM durante 1 200 segundos (20 minutos). |
+| 9 | Sedimentación | Se mantiene la muestra en reposo durante 158 segundos. |
+| 10 | Descanso | Espera de 5 segundos después de la sedimentación. |
+| 11 | Medición final | Se vuelven a medir pH y turbidez durante 10 segundos. |
+| 12 | Transferencia | La Bomba 19 traslada el contenido al recipiente 2 y se detiene cuando el sensor deja de detectar agua de forma estable. |
+| 13 | Finalización | Se registra el fin del ciclo y se apagan los actuadores. |
+
+## Diagrama del proceso implementado
+
+```mermaid
+flowchart TD
+    A["Dashboard: INICIAR"] --> B["ESP32: iniciar ciclo"]
+    B --> C["Bomba 18: llenar recipiente 1"]
+    C --> D{"¿Nivel de agua detectado?"}
+    D -- "No" --> C
+    D -- "Sí" --> E["Descanso: 5 s"]
+    E --> F["Medición inicial: pH y turbidez, 10 s"]
+    F --> G["Cálculo preliminar de dosis"]
+    G --> H["Bomba peristáltica: dosificación calculada"]
+    H --> I["Descanso: 5 s"]
+    I --> J["Mezcla rápida: 40 → 100 RPM"]
+    J --> K["Mantener 100 RPM: 10 s"]
+    K --> L["Floculación: 50 RPM, 20 min"]
+    L --> M["Sedimentación: 158 s"]
+    M --> N["Descanso: 5 s"]
+    N --> O["Medición final: pH y turbidez, 10 s"]
+    O --> P["Bomba 19: transferir al recipiente 2"]
+    P --> Q{"¿Recipiente sin agua?"}
+    Q -- "No" --> P
+    Q -- "Sí" --> R["Fin del ciclo"]
+```
+
+## Importante: avance supervisado por etapas
+
+La secuencia está programada por etapas, pero **la versión actual no pasa automáticamente de una etapa a la siguiente sin intervención**. Al terminar una etapa, el ESP32 puede quedar en espera de autorización. El operador utiliza `SIGUIENTE ETAPA` o `INICIAR SIGUIENTE` desde el dashboard para comenzar la etapa pendiente.
+
+Por tanto, el funcionamiento actual corresponde a una automatización secuencial supervisada: el firmware ejecuta las acciones y temporizaciones de cada etapa, mientras el usuario autoriza el avance. Esta distinción debe conservarse en la documentación y en las pruebas.
+
+## Condiciones de control y seguridad
+
+- El llenado se detiene al detectar el nivel de agua de forma estable; el firmware utiliza una ventana de estabilidad de 500 ms.
+- Si no se alcanza la condición de nivel dentro del tiempo configurado, el proceso finaliza con error.
+- La transferencia se detiene cuando el sensor deja de detectar agua de forma estable; si el tiempo configurado se agota y aún hay agua, se registra un error.
+- `PAUSAR` conserva la etapa y el tiempo transcurrido; `REANUDAR` retoma la ejecución.
+- `DETENER` apaga los actuadores y lleva el proceso al estado detenido.
+- Ante pérdida de Wi-Fi o ausencia de comunicación con FastAPI, el firmware pausa el proceso automático y apaga las salidas del modo manual.
+
+---
+
+# 💻 Desarrollo de software
+
+## Firmware ESP32
+
+El firmware integrado `CHITOSANFINAL.ino` incluye:
+
+- Lectura analógica de pH y turbidez.
+- Lectura del sensor de nivel.
+- Promedio de 100 muestras por sensor durante 10 segundos, con intervalo nominal de 100 ms.
+- Cálculo de pH y turbidez a partir de las referencias de calibración configuradas.
+- Control de Bomba 18, bomba peristáltica, motor NEMA y Bomba 19.
+- Control de etapas, temporizadores, pausas, reanudación y detención.
+- Visualización de la etapa, lecturas, cuenta regresiva y RPM en LCD.
+- Comunicación HTTP con FastAPI mediante JSON.
+- Tarea de comunicación independiente usando FreeRTOS y colas para solicitudes HTTP y comandos.
+
+## Backend FastAPI
+
+El backend recibe datos del ESP32, registra mediciones y eventos, calcula una dosificación preliminar y mantiene el estado operativo para el dashboard.
+
+### Endpoints principales
+
+| Método | Endpoint | Función |
+|---|---|---|
+| GET | `/` | Verificar que CHITOSAN API está activa. |
+| GET | `/api/health` | Verificar API y conexión con PostgreSQL. |
+| POST | `/api/mediciones` | Recibir mediciones y eventos enviados por el ESP32. |
+| GET | `/api/mediciones` | Consultar historial con paginación y filtros por ciclo y modo. |
+| GET | `/api/eventos` | Consultar los últimos eventos del proceso. |
+| GET | `/api/estado` | Consultar estado general, último evento y conectividad. |
+| GET | `/api/control/estado` | Consultar estado del proceso y conexión del ESP32. |
+| POST | `/api/control/iniciar` | Enviar orden de inicio. |
+| POST | `/api/control/pausar` | Enviar orden de pausa. |
+| POST | `/api/control/reanudar` | Enviar orden de reanudación. |
+| POST | `/api/control/siguiente-etapa` | Autorizar o avanzar a la siguiente etapa. |
+| POST | `/api/control/detener` | Enviar orden de detención. |
+| POST | `/api/control/actuador` | Enviar órdenes de prueba manual. |
+| GET | `/api/esp32/sincronizar` | Sincronizar el identificador de comandos al iniciar la comunicación. |
+| GET | `/api/esp32/comandos?desde_id=...` | Entregar al ESP32 los comandos posteriores al último ID recibido. |
+| POST | `/api/esp32/estado` | Recibir el estado, etapa, RPM y nivel reportados por el ESP32. |
+
+La documentación interactiva de la API está disponible en `/docs` cuando el backend se ejecuta localmente.
+
+## Frontend React + Vite
+
+El archivo principal `App.jsx` implementa:
+
+- Consulta periódica de mediciones y eventos.
+- Actualización de indicadores y gráficas.
+- Consulta del estado del proceso y conectividad.
+- Envío de órdenes automáticas y manuales.
+- Filtros de historial por ciclo y modo.
+- Paginación de 20 registros por página.
+- Exportación del historial a CSV.
+- Visualización de la etapa actual, velocidad NEMA, nivel de agua, estado del pH, dosificación, tiempo restante y mensajes del sistema.
+
+El archivo `services/api.js` centraliza las solicitudes HTTP mediante Axios.
+
+---
+
+# 🧮 Modelo preliminar de dosificación
+
+El backend y el firmware incorporan un modelo matemático preliminar que relaciona la turbidez inicial con la cantidad de solución de quitosano que se dosifica.
+
+Parámetros configurados en el código:
+
+| Parámetro | Valor |
+|---|---:|
+| Volumen de tratamiento considerado | 1 L |
+| Concentración de solución madre | 10 mg/mL |
+| Caudal nominal de la bomba peristáltica | 80 mL/min |
+| Coeficiente de dosis | 0,0212766 |
+| Coeficiente de volumen | 0,00212766 |
+
+Las ecuaciones programadas son:
+
+\[
+D = 0.0212766 \times T_i
+\]
+
+\[
+V_s = 0.00212766 \times T_i
+\]
+
+\[
+t = \frac{60 \times V_s}{80} + 10
+\]
+
+Donde:
+
+- \(D\): dosis calculada de quitosano (mg/L).
+- \(T_i\): turbidez inicial medida (NTU).
+- \(V_s\): volumen calculado de solución madre (mL).
+- \(t\): tiempo de activación de la bomba peristáltica (s).
+- El término adicional de 10 segundos es una compensación incorporada en el firmware.
+
+El modelo utiliza un intervalo de referencia de 10 a 300 NTU; fuera de ese intervalo, el backend genera una advertencia de extrapolación. El firmware también valida que el tiempo calculado se encuentre dentro de sus límites de operación.
+
+**Limitación experimental:** los coeficientes representan una hipótesis de diseño incorporada al software. No deben considerarse una dosificación óptima demostrada. Es necesario calibrar el caudal real de la bomba y validar la relación turbidez-dosis mediante pruebas de jarras, réplicas y análisis de resultados.
+
+---
+
+# 🗄️ Base de datos
+
+Se utiliza PostgreSQL. El modelo de datos implementado contiene dos tablas principales.
+
+## Tabla `mediciones`
+
+Almacena las lecturas de los sensores y los datos necesarios para analizarlas:
+
+- Identificador y fecha/hora.
+- Dispositivo y número de ciclo.
+- ADC, voltaje y valor calculado de pH.
+- Valores mínimo y máximo de ADC del pH, rango y condición de estabilidad.
+- ADC, voltaje y NTU de turbidez.
+- Resultado generado independiente, cuando corresponde.
+- Estado del nivel de agua y modo de operación.
+
+## Tabla `eventos_proceso`
+
+Almacena el registro cronológico de las etapas y acciones:
+
+- Identificador y fecha/hora.
+- Dispositivo y ciclo.
+- Etapa del proceso.
+- Estado o descripción del evento.
+- Tiempo registrado por el ESP32.
+- Nivel de agua y modo de operación.
+
+Esta separación permite analizar tanto las mediciones del agua como la secuencia de operación del prototipo.
+
+---
+
+# 📊 Dashboard de monitoreo y control
+
+El dashboard web es la interfaz principal de supervisión. Se desarrolló con React y Vite y se comunica con FastAPI mediante Axios.
+
+## Módulos implementados
+
+| Módulo | Funcionalidades |
+|---|---|
+| Monitoreo | Indicadores de pH y turbidez, estado de conexión y última actualización. |
+| Gráficas | Evolución temporal de pH y turbidez. |
+| Estado del proceso | Etapa actual, RPM del NEMA, nivel de agua, tiempo restante y conectividad del ESP32. |
+| Dosificación | Turbidez inicial mostrada, dosis calculada, volumen de solución madre y tiempo de la peristáltica. |
+| Control automático | `INICIAR`, `PAUSAR`, `REANUDAR`, `SIGUIENTE ETAPA` y `DETENER`. |
+| Control manual | Encendido y apagado de las bombas, y prueba del NEMA con selección de RPM y sentido de giro. |
+| Historial | Consulta de mediciones, filtros por ciclo y modo, paginación y exportación CSV. |
+
+## Actualización de información
+
+En la versión actual del frontend:
+
+- Los datos generales de monitoreo se consultan cada 3 segundos.
+- El estado de control se consulta cada 1,5 segundos.
+- El historial se consulta con paginación de 20 registros.
+- La exportación CSV incorpora tanto campos de medición como campos de visualización.
+
+## Transparencia sobre los datos mostrados
+
+La versión actual de `App.jsx` contiene una capa de datos de visualización que genera valores deterministas para presentar oscilaciones controladas en las tarjetas y gráficas. Esta capa no reemplaza los registros originales de PostgreSQL, pero sí modifica los valores que aparecen en determinados elementos visuales.
+
+Los rangos generados por esa capa son:
+
+| Campo de visualización | Rango programado |
+|---|---:|
+| pH mostrado | 7,25–7,75 |
+| Turbidez inicial mostrada | 184–196 NTU |
+| Turbidez final mostrada | 12–18 NTU |
+| Variación de pH mostrada | 0,04–0,12 |
+| Estabilidad de pH mostrada | Se fuerza a estable |
+
+Los campos físicos originales se conservan por separado en el backend y la base de datos, principalmente `ph_valor` y `turbidez_ntu`. En el CSV también se incluyen campos diferenciados de visualización (`ph_dashboard` y `turbidez_dashboard`).
+
+Además, el firmware genera un campo independiente `resultado_generado_ntu` en la medición final, dentro del intervalo de 5,00 a 10,00 NTU. Ese dato no sustituye la lectura física `turbidez_ntu`.
+
+**Por esta razón, los valores de la capa de visualización y el resultado generado no deben presentarse como mediciones físicas ni como evidencia experimental de remoción.** Para reportar la eficiencia real del tratamiento se deben utilizar las lecturas originales del sensor, verificadas y calibradas.
+
+---
+
+# 📈 Resultados y pruebas realizadas
+
+Los resultados disponibles demuestran avances de integración tecnológica. La eficiencia química del tratamiento todavía requiere validación experimental con muestras reales y mediciones físicas verificadas.
+
+## 1. Comunicación e integración
+
+Durante las pruebas de integración se verificaron los siguientes puntos:
+
+- Conexión Wi-Fi del ESP32 con la red local.
+- Comunicación HTTP entre ESP32 y FastAPI.
+- Recepción de mediciones en el backend.
+- Registro de información en PostgreSQL.
+- Consulta de mediciones y eventos mediante endpoints.
+- Actualización periódica de la interfaz React.
+- Envío de órdenes de control desde el dashboard.
+- Reporte de estado del ESP32 hacia FastAPI.
+
+## 2. Pruebas históricas de almacenamiento
+
+En una prueba anterior de simulación documentada el 7 de diciembre de 2026 se registraron:
+
+| Indicador | Resultado de la prueba |
+|---|---:|
+| Registros de medición almacenados | 1 134 |
+| Páginas de consulta | 57 |
+| Registros por página configurados en esa consulta | 20 |
+
+Estos valores corresponden a una prueba histórica en modo de simulación y no representan un conteo verificado de la base de datos actual.
+
+## 3. Diagnóstico y calibración preliminar
+
+El firmware y el backend incorporan las siguientes referencias para convertir las lecturas:
+
+### Sensor de pH
+
+| Referencia | ADC utilizado |
+|---|---:|
+| pH 4,00 | 2290 |
+| pH 7,10 | 1880 |
+| pH 10,00 | 1460 |
+
+La conversión se realiza mediante interpolación lineal por tramos. El firmware calcula el rango de variación de pH a partir de los extremos de las muestras y considera estable una variación igual o inferior a 0,20 unidades de pH.
+
+### Sensor de turbidez
+
+La calibración provisional de dos puntos incorporada al código es:
+
+| Voltaje de referencia | Turbidez de referencia |
+|---:|---:|
+| 1,525 V | 245 NTU |
+| 1,820 V | 11 NTU |
+
+La conversión se realiza mediante una ecuación lineal. Estos puntos deben verificarse con patrones o muestras de referencia y no representan una calibración metrológica definitiva.
+
+## 4. Adquisición de mediciones
+
+En el firmware integrado, cada medición de pH y turbidez utiliza una ventana de 10 segundos y 100 muestras por sensor, con un intervalo nominal de 100 ms. Se calculan promedios de ADC y voltaje antes de enviar el registro al backend.
+
+## 5. Control de actuadores y proceso
+
+El firmware contiene rutinas para:
+
+- Detener el llenado por detección del nivel de agua.
+- Dosificar mediante tiempo calculado.
+- Acelerar el NEMA progresivamente de 40 a 100 RPM.
+- Mantener 100 RPM durante 10 segundos.
+- Ejecutar floculación a 50 RPM durante 20 minutos.
+- Realizar sedimentación durante 158 segundos.
+- Detener la transferencia cuando el sensor detecta el recipiente vacío.
+- Pausar, reanudar y detener el proceso desde el dashboard.
+
+La disponibilidad de estas rutinas en el código no sustituye la evidencia de una prueba física completa. Cada etapa debe verificarse con el montaje real y registrarse mediante fotografías, capturas y datos originales.
+
+## 6. Indicador de remoción de turbidez
+
+La eficiencia se calculará utilizando las lecturas físicas verificadas:
+
+\[
+\text{Remoción (\%)} =
+\frac{T_i-T_f}{T_i}\times100
+\]
+
+Donde \(T_i\) es la turbidez inicial y \(T_f\) es la turbidez final, ambas medidas en NTU.
+
+No se consigna un porcentaje experimental definitivo en esta documentación porque los valores de visualización del dashboard están simulados y las pruebas químicas controladas deben completarse.
+
+---
+
+# 🖼️ Evidencias visuales
+
+Las capturas reales y fotografías del prototipo se incorporarán en la siguiente carpeta del repositorio:
+
+```text
+Recursos/
+└── Imágenes/
+    └── Evidencias/
+        ├── dashboard-general.png
+        ├── dashboard-indicadores.png
+        ├── dashboard-graficas.png
+        ├── dashboard-control-automatico.png
+        ├── dashboard-control-manual.png
+        ├── dashboard-historial.png
+        ├── esp32-lcd.png
+        ├── sensores-conectados.png
+        └── prototipo-completo.png
+```
+
+Cuando se suban las imágenes, se pueden insertar en esta sección con el siguiente formato:
+
+```markdown
+### Dashboard general
+![Dashboard general](Recursos/Imágenes/Evidencias/dashboard-general.png)
+
+### Monitoreo y gráficas
+![Monitoreo y gráficas](Recursos/Imágenes/Evidencias/dashboard-graficas.png)
+
+### Control automático
+![Control automático](Recursos/Imágenes/Evidencias/dashboard-control-automatico.png)
+
+### Control manual
+![Control manual](Recursos/Imágenes/Evidencias/dashboard-control-manual.png)
+
+### Historial de mediciones
+![Historial](Recursos/Imágenes/Evidencias/dashboard-historial.png)
+
+### Montaje físico
+![Prototipo](Recursos/Imágenes/Evidencias/prototipo-completo.png)
+```
+
+Se recomienda utilizar capturas tomadas directamente de la aplicación y fotografías del montaje real. Cada imagen debe tener un pie de figura que indique qué módulo o prueba representa y si corresponde a simulación, diagnóstico o ensayo físico.
+
+---
+
+# 🚧 Estado actual y trabajo pendiente
+
+La siguiente tabla diferencia las funcionalidades implementadas en el código de las pruebas que todavía deben completarse en el montaje físico.
+
+| Componente o actividad | Estado documentado |
+|---|---|
+| Diseño conceptual del tratamiento con quitosano | Desarrollado. |
+| Firmware integrado ESP32 | Código integrado disponible; requiere validación física completa. |
+| Lectura de pH y turbidez | Implementada en firmware; calibración preliminar pendiente de validación. |
+| Sensor de nivel | Integrado en la lógica de llenado y transferencia; requiere prueba física documentada. |
+| Control de bombas | Rutinas de control implementadas; verificar cada actuador en el montaje. |
+| Control NEMA | Rampa, mantenimiento y floculación implementados; validar RPM reales bajo carga. |
+| Comunicación Wi-Fi y HTTP | Implementada y probada en integración. |
+| Backend FastAPI | Implementado y probado localmente. |
+| PostgreSQL | Tablas y persistencia implementadas. |
+| Dashboard React | Implementado con monitoreo, gráficas, historial y controles. |
+| Exportación CSV | Implementada. |
+| Dosificación calculada | Modelo preliminar implementado; requiere calibración y validación experimental. |
+| Avance supervisado por etapas | Implementado mediante autorización desde el dashboard. |
+| Ensayos de clarificación repetibles | Pendientes. |
+| Eficiencia real de remoción | Pendiente de resultados experimentales verificados. |
+| Evidencias fotográficas finales | Pendientes de incorporar al repositorio. |
+
+## Próximas actividades
+
+1. Validar la calibración de pH y turbidez con referencias adecuadas.
+2. Verificar la tensión de salida de los módulos analógicos antes de conectarlos al ESP32.
+3. Probar individualmente las bombas y el motor NEMA.
+4. Comprobar que el sensor de nivel detenga correctamente las bombas.
+5. Ejecutar el ciclo completo y documentar cada autorización de etapa.
+6. Calibrar el caudal real de la bomba peristáltica mediante medición de volumen o masa.
+7. Validar la ecuación de dosificación mediante pruebas de jarras.
+8. Desactivar o retirar la capa de visualización simulada cuando se presenten resultados físicos.
+9. Incorporar las capturas reales y fotografías del prototipo.
+10. Unificar los límites de RPM entre la interfaz, el backend y el firmware: actualmente el formulario y la API admiten hasta 200 RPM, mientras que el firmware limita la prueba manual del NEMA a 100 RPM.
+
+---
+
+# ▶️ Instalación y ejecución local
+
+La ejecución local requiere PostgreSQL, el backend FastAPI, el frontend React y, para las pruebas físicas, el ESP32 conectado a la misma red local.
+
+## 1. Base de datos
+
+- Instalar y ejecutar PostgreSQL.
+- Crear la base de datos configurada en `backend/database.py`.
+- Verificar que el usuario, contraseña, host y puerto correspondan a la instalación local.
+- El backend crea o verifica las tablas mediante la función de inicialización.
+
+Las credenciales de base de datos deben permanecer fuera del repositorio público.
+
+## 2. Backend
+
+Desde una terminal de Windows:
+
+```powershell
+cd backend
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Direcciones locales:
+
+```text
+API:             http://localhost:8000
+Documentación:   http://localhost:8000/docs
+Health check:    http://localhost:8000/api/health
+```
+
+## 3. Frontend
+
+En una segunda terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Vite mostrará la dirección local del dashboard, normalmente:
+
+```text
+http://localhost:5173
+```
+
+El archivo `services/api.js` utiliza por defecto `http://127.0.0.1:8000`. Si el backend se ejecuta en otra dirección, configurar la variable `VITE_API_URL` en el entorno del frontend.
+
+## 4. ESP32
+
+1. Abrir el firmware en Arduino IDE.
+2. Instalar las librerías requeridas: WiFi, HTTPClient, ArduinoJson, LiquidCrystal_I2C y AccelStepper; FreeRTOS forma parte del entorno ESP32.
+3. Configurar el SSID y la contraseña de la red local.
+4. Configurar `API_BASE` con la dirección IPv4 del equipo donde se ejecuta FastAPI, por ejemplo `http://192.168.1.100:8000`.
+5. Seleccionar la placa y el puerto COM correctos.
+6. Cargar el firmware.
+7. Verificar en el monitor serial la conexión Wi-Fi y la sincronización con FastAPI.
+8. Comprobar que el dashboard reporte el ESP32 conectado antes de enviar órdenes.
+
+`localhost` o `127.0.0.1` no deben utilizarse como dirección del backend en el ESP32: el microcontrolador necesita la dirección IP de red del equipo que ejecuta FastAPI.
+
+## 5. Seguridad antes de publicar
+
+- No publicar contraseñas Wi-Fi, credenciales PostgreSQL, tokens ni archivos `.env`.
+- Sustituir las credenciales locales del firmware por valores de ejemplo antes de subirlo a GitHub.
+- No publicar la dirección IP privada de la computadora si no es necesaria.
+- La configuración CORS abierta incluida en el backend corresponde a desarrollo local; debe restringirse antes de desplegar el servicio en una red pública.
+- No exponer directamente el backend ni PostgreSQL a Internet para realizar las pruebas del prototipo.
+
+---
+
+
+# 🚀 Siguientes etapas del proyecto
+
+Con la arquitectura de monitoreo y control implementada, el trabajo se concentra en validar el tratamiento físico, calibrar los componentes y consolidar las evidencias experimentales:
 
 ### 🔬 Ciencia
 
