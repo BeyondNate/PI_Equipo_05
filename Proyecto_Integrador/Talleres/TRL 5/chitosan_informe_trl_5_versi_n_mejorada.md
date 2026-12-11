@@ -61,11 +61,11 @@ Para sistemas con componente de software, el nivel exige que el código opere en
 
 El prototipo está montado sobre una base modular de melamina con piezas estructurales impresas en 3D (carcasa de control y soporte del motor NEMA 17) y un esquema electrónico versionado (`v1.2`). El sistema ejecuta de forma autónoma la captación de $1\text{ L}$ de agua, medición inicial, cálculo de dosis, inyección de quitosano, mezcla rápida con rampa progresiva, mezcla lenta, sedimentación y evaluación final.
 
-![Vista frontal del módulo de control y el reactor](Screenshot%202026-12-11%20000520.png)
+<img width="690" height="440" alt="Screenshot 2026-12-11 000537" src="https://github.com/user-attachments/assets/793bb2b3-2b32-4daa-adf1-af273d4749ce" />
 
 *Figura 1. Vista frontal del módulo de control con pantalla LCD, bomba peristáltica, frascos de proceso y reactor con motor NEMA 17.*
 
-![Vista general del prototipo ChitoSan ensamblado](Screenshot%202026-12-11%20000537.png)
+<img width="378" height="452" alt="Screenshot 2026-12-11 000520" src="https://github.com/user-attachments/assets/d4687e95-778f-4aa6-8044-20e9f16d2c49" />
 
 *Figura 2. Vista general del prototipo ChitoSan ensamblado sobre base de melamina: depósitos de agua cruda/clarificada, reactor de 1 L, bombas hidráulicas y caja de control.*
 
@@ -98,15 +98,15 @@ A diferencia de pruebas con agua destilada y caolín sintético, la validación 
 
 Durante la salida de campo al río Pachacámac se constató un cauce con caudal reducido, lecho de cantos rodados, vegetación ribereña, residuos sólidos dispersos y canales laterales con agua verdosa y plantas flotantes pequeñas (lenteja de agua y algas), condiciones representativas del agua superficial que requiere tratamiento antes de su uso doméstico básico o reúso industrial textil.
 
-![Margen del río Pachacámac con vegetación alta y letrero de obras](1000068589.jpg)
+<img width="3072" height="4080" alt="1000068589" src="https://github.com/user-attachments/assets/92fa08d1-87df-4e9b-9295-eef242f8936f" />
 
 *Figura 3. Margen del río Pachacámac con vegetación ribereña y punto de acceso para la recolección de muestra.*
 
-![Puente sobre el cauce del río Pachacámac y lecho pedregoso](1000068591.jpg)
+<img width="3072" height="4080" alt="1000068591" src="https://github.com/user-attachments/assets/836de238-ef4e-42d4-8aba-613ea8d8770f" />
 
 *Figura 4. Vista del puente sobre el cauce del río Pachacámac, evidenciando lecho de cantos rodados, bajo tirante y residuos sólidos dispersos.*
 
-![Agua del canal del río Pachacámac con plantas flotantes y sedimentos](1000068592.jpg)
+<img width="4080" height="3072" alt="1000068592" src="https://github.com/user-attachments/assets/063e40f9-aba2-412e-96a4-3d6f6c5db224" />
 
 *Figura 5. Detalle del agua superficial recolectada en el canal del río Pachacámac, con alta carga de sedimentos en suspensión, materia orgánica y plantas flotantes pequeñas.*
 
